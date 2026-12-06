@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: format, lint, check, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      # teashop-orders comes from the GitHub release asset (package.json).
+      - run: npm ci
+      - run: npx lefthook run pre-commit --all-files
+      - name: Formatters changed nothing
+        run: git diff --exit-code || { echo "::error::Run 'npm install' (installs the hooks) and re-commit."; exit 1; }
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: dist/
+          if-no-files-found: error
+
+  # Single required check for branch protection.
+  ci-ok:
+    name: CI OK
+    needs: [check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: for r in $RESULTS; do [[ "$r" == success ]] || exit 1; done

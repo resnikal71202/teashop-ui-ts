@@ -1,0 +1,182 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1f2421;
+  --muted: #6b716d;
+  --line: #e4e1da;
+  --placed: #8a6d1d;
+  --paid: #1d5f8a;
+  --packed: #5b4b8a;
+  --shipped: #2f7a3e;
+  --delivered: #1f6b5c;
+  --cancelled: #9a3030;
+  font:
+    15px/1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161917;
+    --fg: #e8e6e1;
+    --muted: #9aa09c;
+    --line: #2c302d;
+    --placed: #e0b84f;
+    --paid: #6cb5e6;
+    --packed: #b3a3e6;
+    --shipped: #79c98a;
+    --delivered: #6fd1bd;
+    --cancelled: #e07a7a;
+  }
+}
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 1.5rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+h2 {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.muted {
+  color: var(--muted);
+  font-weight: normal;
+}
+.pill {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+}
+.pill.open {
+  color: var(--shipped);
+}
+.pill.connecting {
+  color: var(--placed);
+}
+.pill.closed {
+  color: var(--cancelled);
+}
+.stats {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  min-width: 6rem;
+}
+.stat b {
+  display: block;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 18rem;
+  gap: 1.5rem;
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+tr.flash {
+  animation: flash 1.2s ease-out;
+}
+@keyframes flash {
+  from {
+    background: color-mix(in srgb, var(--paid) 18%, transparent);
+  }
+}
+.status {
+  font-weight: 600;
+}
+.status.placed {
+  color: var(--placed);
+}
+.status.paid {
+  color: var(--paid);
+}
+.status.packed {
+  color: var(--packed);
+}
+.status.shipped {
+  color: var(--shipped);
+}
+.status.delivered {
+  color: var(--delivered);
+}
+.status.cancelled {
+  color: var(--cancelled);
+}
+.arrow {
+  color: var(--muted);
+}
+.empty td {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}
+.log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  max-height: 70vh;
+  overflow: auto;
+}
+.log li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.log time {
+  color: var(--muted);
+  margin-right: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.log .error {
+  color: var(--cancelled);
+}
+code {
+  font-size: 0.85em;
+}
+footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}

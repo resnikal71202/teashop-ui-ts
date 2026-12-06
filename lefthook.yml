@@ -17,5 +17,5 @@ pre-push:
       run: npm run --if-present check
     test:
       skip:
-        - run: "! grep -q '\"vitest\"' package.json"
+        - run: '! grep -q ''"vitest"'' package.json'
       run: npx vitest run
