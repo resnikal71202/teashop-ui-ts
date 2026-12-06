@@ -1,0 +1,21 @@
+# Installed by `npm install` (lefthook is a dev dependency).
+# CI runs `npx lefthook run pre-commit --all-files` with the same commands.
+pre-commit:
+  commands:
+    prettier:
+      glob: "*.{ts,js,svelte,json,css,html,md}"
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    eslint:
+      glob: "*.{ts,js,svelte}"
+      run: npx eslint --fix {staged_files}
+      stage_fixed: true
+
+pre-push:
+  commands:
+    check:
+      run: npm run --if-present check
+    test:
+      skip:
+        - run: "! grep -q '\"vitest\"' package.json"
+      run: npx vitest run

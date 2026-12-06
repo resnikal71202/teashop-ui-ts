@@ -1,0 +1,12 @@
+{
+  "name": "teashop-ui-ts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "lefthook": "2.3.1"
+  },
+  "allowScripts": {
+    "lefthook@2.3.1": true
+  }
+}
